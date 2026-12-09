@@ -1,5 +1,5 @@
-import { useEffect, type ReactNode } from "react";
-import { useNavigate } from "react-router-dom";
+import { type ReactNode } from "react";
+import { Navigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 
 interface RoleGuardProps {
@@ -24,19 +24,10 @@ export const RoleGuard = ({
   redirectTo,
 }: RoleGuardProps) => {
   const { user, userRole, loading, rolesLoading } = useAuth();
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    if (loading || rolesLoading) return;
-    if (!user) return; // unauth handled by individual pages
-    if (allowRoles && !allowRoles.includes(userRole as string)) {
-      navigate(redirectTo ?? "/");
-      return;
-    }
-    if (blockRoles && blockRoles.includes(userRole as string)) {
-      navigate(redirectTo ?? "/chw");
-    }
-  }, [user, userRole, loading, rolesLoading, allowRoles, blockRoles, navigate, redirectTo]);
-
+  if (loading || rolesLoading) return <p className="p-8 text-muted-foreground">Loading access…</p>;
+  if (!user) return <Navigate to="/auth" replace />;
+  if (userRole === "ethics_auditor" && !allowRoles?.includes("ethics_auditor")) return <Navigate to="/ethics-audit" replace />;
+  if (allowRoles && !allowRoles.includes(userRole ?? "")) return <Navigate to={redirectTo ?? "/"} replace />;
+  if (blockRoles?.includes(userRole ?? "")) return <Navigate to={redirectTo ?? "/chw"} replace />;
   return <>{children}</>;
 };

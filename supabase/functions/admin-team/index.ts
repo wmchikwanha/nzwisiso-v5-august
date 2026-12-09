@@ -83,6 +83,13 @@ Deno.serve(async (req) => {
           },
         );
         if (error) return json({ error: error.message }, 400);
+        if (role === "ethics_auditor" && data.user) {
+          // Oversight roles cannot be trusted from signup metadata; assign after the admin gate.
+          const { error: removeError } = await admin.from("user_roles").delete().eq("user_id", data.user.id);
+          if (removeError) throw removeError;
+          const { error: assignError } = await admin.from("user_roles").insert({ user_id: data.user.id, role: "ethics_auditor" });
+          if (assignError) throw assignError;
+        }
         return json({ ok: true, user_id: data.user?.id });
       }
 

@@ -13,6 +13,7 @@ import FacilityPortal from "./pages/FacilityPortal";
 import CHWDashboard from "./pages/CHWDashboard";
 import AdminDashboard from "./pages/AdminDashboard";
 import ModelInfo from "./pages/ModelInfo";
+import EthicsAudit from "./pages/EthicsAudit";
 import { RoleGuard } from "./components/RoleGuard";
 import { PilotBanner } from "./components/PilotBanner";
 import NotFound from "./pages/NotFound";
@@ -37,6 +38,7 @@ const App = () => (
               }
             />
             <Route path="/auth" element={<Auth />} />
+            <Route path="/ethics-audit" element={<RoleGuard allowRoles={["ethics_auditor", "admin"]}><EthicsAudit /></RoleGuard>} />
             <Route path="/self-assess" element={<SelfAssess />} />
             <Route path="/model-info" element={<ModelInfo />} />
             <Route path="/intake/:token" element={<PatientIntake />} />

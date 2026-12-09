@@ -15,6 +15,7 @@ export type AppRole =
   | "viewer"
   | "safety_monitor"
   | "principal_investigator"
+  | "ethics_auditor"
   | string
   | null;
 
@@ -43,7 +44,7 @@ export const canAccessCrisisProtocols = (role: AppRole): boolean => isNursePlus(
 export const canAccessAskAI = (role: AppRole): boolean => isClinical(role);
 
 /** Can refer patients upward to a clinician — all roles */
-export const canReferUpward = (_role: AppRole): boolean => true;
+export const canReferUpward = (role: AppRole): boolean => role !== "ethics_auditor";
 
 /** Is a CHW (Community Health Worker) */
 export const isCHW = (role: AppRole): boolean => role === "chw";
@@ -75,6 +76,7 @@ export const getRoleLabel = (role: AppRole): string => {
     case "viewer": return "Viewer";
     case "safety_monitor": return "Safety Monitor";
     case "principal_investigator": return "Principal Investigator";
+    case "ethics_auditor": return "Ethics Auditor";
     default: return role || "Unknown";
   }
 };

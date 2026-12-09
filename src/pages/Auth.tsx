@@ -155,7 +155,7 @@ const Auth = () => {
       toast({ variant: "destructive", title: "Couldn't open sandbox", description: e2.message });
       return;
     }
-    navigate(persona === "admin" ? "/admin" : persona === "chw" ? "/chw" : "/");
+    navigate(persona === "auditor" ? "/ethics-audit" : persona === "admin" ? "/admin" : persona === "chw" ? "/chw" : "/");
   };
 
   const personas = [
@@ -163,6 +163,7 @@ const Auth = () => {
     { id: "nurse", label: "MH Nurse", desc: "Assessment, screening & care planning", icon: HeartPulse },
     { id: "chw", label: "Community Health Worker", desc: "First contact, PHQ-9 & referral up", icon: Users },
     { id: "admin", label: "Administrator", desc: "Team, facilities & oversight", icon: ShieldCheck },
+    { id: "auditor", label: "Ethics Auditor", desc: "Read-only audit & research evidence", icon: ShieldCheck },
   ];
 
   return (
@@ -176,11 +177,12 @@ const Auth = () => {
         </div>
         <div className="grid w-full max-w-3xl grid-cols-1 sm:grid-cols-2 gap-3">
           {personas.map((p) => (
-            <button
+            <Button
               key={p.id}
+              variant="outline"
               onClick={() => enterAs(p.id)}
               disabled={!!demoLoading}
-              className="flex items-start gap-3 rounded-lg border bg-card p-4 text-left transition hover:border-primary hover:shadow-md disabled:opacity-60"
+              className="h-auto justify-start whitespace-normal flex items-start gap-3 rounded-lg border bg-card p-4 text-left transition hover:border-primary hover:shadow-md disabled:opacity-60"
             >
               <span className="rounded-md bg-primary/10 p-2 text-primary">
                 {demoLoading === p.id ? <Loader2 className="h-5 w-5 animate-spin" /> : <p.icon className="h-5 w-5" />}
@@ -189,7 +191,7 @@ const Auth = () => {
                 <span className="block font-semibold">Enter as {p.label}</span>
                 <span className="block text-sm text-muted-foreground">{p.desc}</span>
               </span>
-            </button>
+            </Button>
           ))}
         </div>
         <p className="max-w-2xl text-center text-sm text-muted-foreground">{APP_ONE_LINER}</p>

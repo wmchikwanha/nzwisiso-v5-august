@@ -2198,6 +2198,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_read_ethics_evidence: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       get_clinician_directory: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -2214,6 +2218,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_ethics_auditor: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
       app_role:
@@ -2224,6 +2229,7 @@ export type Database = {
         | "safety_monitor"
         | "principal_investigator"
         | "mh_nurse"
+        | "ethics_auditor"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -2359,6 +2365,7 @@ export const Constants = {
         "safety_monitor",
         "principal_investigator",
         "mh_nurse",
+        "ethics_auditor",
       ],
     },
   },

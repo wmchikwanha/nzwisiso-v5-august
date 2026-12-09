@@ -19,6 +19,7 @@ const ROLE_PRECEDENCE = [
   "admin",
   "principal_investigator",
   "safety_monitor",
+  "ethics_auditor",
   "psychiatrist",
   "mh_nurse",
   "chw",
