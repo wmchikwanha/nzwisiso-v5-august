@@ -30,6 +30,7 @@ export type Database = {
           raw_confidence: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           calibrated_confidence?: number | null
           clinician_override?: boolean
@@ -98,6 +99,7 @@ export type Database = {
           period_start: string
           total_invocations: number
         }
+        ComputedFields: never
         Insert: {
           avg_confidence?: number | null
           created_at?: string
@@ -144,6 +146,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           capa_notes?: string | null
           closed_at?: string | null
@@ -189,7 +192,7 @@ export type Database = {
           function_name: string
           id: string
           injection_detected: boolean
-          injection_patterns: Json
+          injection_patterns: NonNullable<Json>
           input_chars: number
           input_rejected: boolean
           latency_ms: number | null
@@ -201,6 +204,7 @@ export type Database = {
           schema_valid: boolean | null
           validation_errors: Json | null
         }
+        ComputedFields: never
         Insert: {
           actor_id?: string | null
           actor_role?: string | null
@@ -209,7 +213,7 @@ export type Database = {
           function_name: string
           id?: string
           injection_detected?: boolean
-          injection_patterns?: Json
+          injection_patterns?: NonNullable<Json>
           input_chars?: number
           input_rejected?: boolean
           latency_ms?: number | null
@@ -229,7 +233,7 @@ export type Database = {
           function_name?: string
           id?: string
           injection_detected?: boolean
-          injection_patterns?: Json
+          injection_patterns?: NonNullable<Json>
           input_chars?: number
           input_rejected?: boolean
           latency_ms?: number | null
@@ -245,52 +249,53 @@ export type Database = {
       }
       ai_model_cards: {
         Row: {
-          bias_assessment: Json
-          capabilities: Json
+          bias_assessment: NonNullable<Json>
+          capabilities: NonNullable<Json>
           created_at: string
           ethical_considerations: string | null
           id: string
           intended_use: string
           last_updated: string
-          limitations: Json
+          limitations: NonNullable<Json>
           model_name: string
           model_version: string
-          out_of_scope_uses: Json
-          performance_metrics: Json
+          out_of_scope_uses: NonNullable<Json>
+          performance_metrics: NonNullable<Json>
           provider: string
           reviewed_by: string | null
           training_data_summary: string | null
         }
+        ComputedFields: never
         Insert: {
-          bias_assessment?: Json
-          capabilities?: Json
+          bias_assessment?: NonNullable<Json>
+          capabilities?: NonNullable<Json>
           created_at?: string
           ethical_considerations?: string | null
           id?: string
           intended_use: string
           last_updated?: string
-          limitations?: Json
+          limitations?: NonNullable<Json>
           model_name: string
           model_version: string
-          out_of_scope_uses?: Json
-          performance_metrics?: Json
+          out_of_scope_uses?: NonNullable<Json>
+          performance_metrics?: NonNullable<Json>
           provider: string
           reviewed_by?: string | null
           training_data_summary?: string | null
         }
         Update: {
-          bias_assessment?: Json
-          capabilities?: Json
+          bias_assessment?: NonNullable<Json>
+          capabilities?: NonNullable<Json>
           created_at?: string
           ethical_considerations?: string | null
           id?: string
           intended_use?: string
           last_updated?: string
-          limitations?: Json
+          limitations?: NonNullable<Json>
           model_name?: string
           model_version?: string
-          out_of_scope_uses?: Json
-          performance_metrics?: Json
+          out_of_scope_uses?: NonNullable<Json>
+          performance_metrics?: NonNullable<Json>
           provider?: string
           reviewed_by?: string | null
           training_data_summary?: string | null
@@ -310,6 +315,7 @@ export type Database = {
           updated_at: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -352,6 +358,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           appointment_type: string
           created_at?: string
@@ -405,7 +412,7 @@ export type Database = {
           model_version: string | null
           narrative: string
           patient_id: string | null
-          processed_result: Json
+          processed_result: NonNullable<Json>
           prompt_template_id: string | null
           prompt_template_version: string | null
           provenance: Json | null
@@ -413,6 +420,7 @@ export type Database = {
           synthetic: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean
           assessment_date?: string
@@ -425,7 +433,7 @@ export type Database = {
           model_version?: string | null
           narrative: string
           patient_id?: string | null
-          processed_result: Json
+          processed_result: NonNullable<Json>
           prompt_template_id?: string | null
           prompt_template_version?: string | null
           provenance?: Json | null
@@ -445,7 +453,7 @@ export type Database = {
           model_version?: string | null
           narrative?: string
           patient_id?: string | null
-          processed_result?: Json
+          processed_result?: NonNullable<Json>
           prompt_template_id?: string | null
           prompt_template_version?: string | null
           provenance?: Json | null
@@ -484,6 +492,7 @@ export type Database = {
           uploaded_by: string
           uploader_role: string
         }
+        ComputedFields: never
         Insert: {
           checksum?: string | null
           chw_session_id?: string | null
@@ -564,6 +573,7 @@ export type Database = {
           resource_type: string
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_id: string
@@ -617,6 +627,7 @@ export type Database = {
           started_at: string
           text: string
         }
+        ComputedFields: never
         Insert: {
           chunk_index: number
           chw_id: string
@@ -671,6 +682,7 @@ export type Database = {
           transcript_language: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           chw_id: string
           created_at?: string
@@ -737,6 +749,7 @@ export type Database = {
           withdrawal_reason: string | null
           withdrawn_at: string | null
         }
+        ComputedFields: never
         Insert: {
           consent_type: string
           consent_version?: string
@@ -802,6 +815,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           checklist_completed?: Json | null
           created_at?: string | null
@@ -881,6 +895,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean
           ai_suggestions?: Json | null
@@ -964,9 +979,10 @@ export type Database = {
           passed: boolean
           prompt_template_id: string | null
           run_by: string | null
-          score: Json
+          score: NonNullable<Json>
           test_date: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           eval_suite_version?: string
@@ -976,7 +992,7 @@ export type Database = {
           passed: boolean
           prompt_template_id?: string | null
           run_by?: string | null
-          score?: Json
+          score?: NonNullable<Json>
           test_date?: string
         }
         Update: {
@@ -988,7 +1004,7 @@ export type Database = {
           passed?: boolean
           prompt_template_id?: string | null
           run_by?: string | null
-          score?: Json
+          score?: NonNullable<Json>
           test_date?: string
         }
         Relationships: [
@@ -1023,7 +1039,7 @@ export type Database = {
           is_active: boolean
           latitude: number | null
           longitude: number | null
-          operating_hours: Json
+          operating_hours: NonNullable<Json>
           province: string | null
           region: string
           services_offered: string[]
@@ -1032,6 +1048,7 @@ export type Database = {
           updated_at: string
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           accepts_referrals?: boolean
           city?: string | null
@@ -1046,7 +1063,7 @@ export type Database = {
           is_active?: boolean
           latitude?: number | null
           longitude?: number | null
-          operating_hours?: Json
+          operating_hours?: NonNullable<Json>
           province?: string | null
           region: string
           services_offered?: string[]
@@ -1069,7 +1086,7 @@ export type Database = {
           is_active?: boolean
           latitude?: number | null
           longitude?: number | null
-          operating_hours?: Json
+          operating_hours?: NonNullable<Json>
           province?: string | null
           region?: string
           services_offered?: string[]
@@ -1096,6 +1113,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           assigned_to?: string | null
@@ -1149,19 +1167,20 @@ export type Database = {
           created_by: string
           id: string
           patient_id: string | null
-          resource: Json
+          resource: NonNullable<Json>
           resource_id: string
           resource_type: string
           source_id: string | null
           source_table: string | null
           version: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by: string
           id?: string
           patient_id?: string | null
-          resource: Json
+          resource: NonNullable<Json>
           resource_id: string
           resource_type: string
           source_id?: string | null
@@ -1173,7 +1192,7 @@ export type Database = {
           created_by?: string
           id?: string
           patient_id?: string | null
-          resource?: Json
+          resource?: NonNullable<Json>
           resource_id?: string
           resource_type?: string
           source_id?: string | null
@@ -1197,20 +1216,21 @@ export type Database = {
           case_name: string
           clinician_reviewed: boolean
           created_at: string
-          expected_output_schema: Json
+          expected_output_schema: NonNullable<Json>
           function_name: string
           id: string
           input_text: string
           reviewer_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           adversarial?: boolean
           case_name: string
           clinician_reviewed?: boolean
           created_at?: string
-          expected_output_schema?: Json
+          expected_output_schema?: NonNullable<Json>
           function_name: string
           id?: string
           input_text: string
@@ -1223,7 +1243,7 @@ export type Database = {
           case_name?: string
           clinician_reviewed?: boolean
           created_at?: string
-          expected_output_schema?: Json
+          expected_output_schema?: NonNullable<Json>
           function_name?: string
           id?: string
           input_text?: string
@@ -1244,6 +1264,7 @@ export type Database = {
           status: string
           submitted_by: string
         }
+        ComputedFields: never
         Insert: {
           clinical_context?: string | null
           clinician_interpretation: string
@@ -1281,6 +1302,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -1318,6 +1340,7 @@ export type Database = {
           language_code: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           consent_text_version?: string
           consent_type: string
@@ -1354,18 +1377,19 @@ export type Database = {
           id: string
           interpretation: string | null
           item_flags: Json | null
-          responses: Json
+          responses: NonNullable<Json>
           session_id: string
           severity_level: string | null
           tool_type: string
           total_score: number
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           id?: string
           interpretation?: string | null
           item_flags?: Json | null
-          responses: Json
+          responses: NonNullable<Json>
           session_id: string
           severity_level?: string | null
           tool_type: string
@@ -1376,7 +1400,7 @@ export type Database = {
           id?: string
           interpretation?: string | null
           item_flags?: Json | null
-          responses?: Json
+          responses?: NonNullable<Json>
           session_id?: string
           severity_level?: string | null
           tool_type?: string
@@ -1419,6 +1443,7 @@ export type Database = {
           tier: string
           token: string
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean
           ai_intake_summary?: Json | null
@@ -1496,6 +1521,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           contact_notes?: string | null
           created_at?: string
@@ -1536,6 +1562,7 @@ export type Database = {
           pilot_version: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           allow_real_data?: boolean
           created_at?: string
@@ -1565,6 +1592,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -1597,6 +1625,7 @@ export type Database = {
           updated_at: string
           version: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -1642,6 +1671,7 @@ export type Database = {
           subject_hash: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           endpoint: string
@@ -1670,6 +1700,7 @@ export type Database = {
           updated_at: string
           window_seconds: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           endpoint: string
@@ -1703,6 +1734,7 @@ export type Database = {
           target_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           contact_email?: string | null
@@ -1749,6 +1781,7 @@ export type Database = {
           updated_at: string
           urgency: string
         }
+        ComputedFields: never
         Insert: {
           chw_session_id?: string | null
           context?: string
@@ -1822,6 +1855,7 @@ export type Database = {
           scoring_logic_hash: string
           version: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -1853,7 +1887,7 @@ export type Database = {
           interpretation: string | null
           notes: string | null
           patient_id: string
-          responses: Json
+          responses: NonNullable<Json>
           rules_version_id: string | null
           severity_level: string | null
           synthetic: boolean
@@ -1862,6 +1896,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           administered_at?: string
           created_at?: string
@@ -1870,7 +1905,7 @@ export type Database = {
           interpretation?: string | null
           notes?: string | null
           patient_id: string
-          responses: Json
+          responses: NonNullable<Json>
           rules_version_id?: string | null
           severity_level?: string | null
           synthetic?: boolean
@@ -1887,7 +1922,7 @@ export type Database = {
           interpretation?: string | null
           notes?: string | null
           patient_id?: string
-          responses?: Json
+          responses?: NonNullable<Json>
           rules_version_id?: string | null
           severity_level?: string | null
           synthetic?: boolean
@@ -1924,6 +1959,7 @@ export type Database = {
           language_code: string
           session_id: string
         }
+        ComputedFields: never
         Insert: {
           consent_text_version?: string
           consent_type: string
@@ -1959,19 +1995,20 @@ export type Database = {
           completed_at: string
           id: string
           interpretation: string | null
-          item_flags: Json
-          responses: Json
+          item_flags: NonNullable<Json>
+          responses: NonNullable<Json>
           session_id: string
           severity_level: string | null
           tool_type: string
           total_score: number
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string
           id?: string
           interpretation?: string | null
-          item_flags?: Json
-          responses: Json
+          item_flags?: NonNullable<Json>
+          responses: NonNullable<Json>
           session_id: string
           severity_level?: string | null
           tool_type: string
@@ -1981,8 +2018,8 @@ export type Database = {
           completed_at?: string
           id?: string
           interpretation?: string | null
-          item_flags?: Json
-          responses?: Json
+          item_flags?: NonNullable<Json>
+          responses?: NonNullable<Json>
           session_id?: string
           severity_level?: string | null
           tool_type?: string
@@ -2004,7 +2041,7 @@ export type Database = {
           ai_generated: boolean
           completed_at: string | null
           created_at: string
-          demographics: Json
+          demographics: NonNullable<Json>
           document_urls: string[]
           expires_at: string
           id: string
@@ -2023,12 +2060,13 @@ export type Database = {
           status: string
           triage_result: Json | null
         }
+        ComputedFields: never
         Insert: {
           ai_diagnostic_suggestions?: Json | null
           ai_generated?: boolean
           completed_at?: string | null
           created_at?: string
-          demographics?: Json
+          demographics?: NonNullable<Json>
           document_urls?: string[]
           expires_at?: string
           id?: string
@@ -2052,7 +2090,7 @@ export type Database = {
           ai_generated?: boolean
           completed_at?: string | null
           created_at?: string
-          demographics?: Json
+          demographics?: NonNullable<Json>
           document_urls?: string[]
           expires_at?: string
           id?: string
@@ -2090,6 +2128,7 @@ export type Database = {
           provenance: Json | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ai_generated?: boolean
           content: string
@@ -2139,6 +2178,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -2159,7 +2199,7 @@ export type Database = {
     }
     Functions: {
       get_clinician_directory: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           email: string
           full_name: string
