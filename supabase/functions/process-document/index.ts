@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { rejectAuditorOperation } from "../_shared/auditorAccess.ts";
 import { resolveAIConfig, NoActiveModelError } from "../_shared/aiRegistry.ts";
 import { guardInput, logInference, logAudit, serviceClient } from "../_shared/aiGuard.ts";
 
@@ -24,6 +25,9 @@ serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
+
+  const auditorDenial = await rejectAuditorOperation(req, corsHeaders);
+  if (auditorDenial) return auditorDenial;
 
   const started = Date.now();
   const db = serviceClient();

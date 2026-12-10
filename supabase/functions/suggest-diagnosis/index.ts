@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { rejectAuditorOperation } from "../_shared/auditorAccess.ts";
 import { AI_LAYER_LABEL, RULES_ENGINE_VERSION, scrubDosages } from "../_shared/rulesEngine.ts";
 import { NoActiveModelError, provenanceOf, resolveAIConfig, asUserContent } from "../_shared/aiRegistry.ts";
 import {
@@ -84,6 +85,9 @@ serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
+
+  const auditorDenial = await rejectAuditorOperation(req, corsHeaders);
+  if (auditorDenial) return auditorDenial;
 
   try {
     const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');

@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { rejectAuditorOperation } from "../_shared/auditorAccess.ts";
 import {
   AI_LAYER_LABEL,
   determineCrisisPathway,
@@ -300,6 +301,9 @@ serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
+
+  const auditorDenial = await rejectAuditorOperation(req, corsHeaders);
+  if (auditorDenial) return auditorDenial;
 
   const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
   if (!LOVABLE_API_KEY) {
